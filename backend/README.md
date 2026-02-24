@@ -17,14 +17,14 @@ python -m app.main path/to/transcript.pdf
 
 ## API Endpoints
 
-| Method | Endpoint               | Description                                   |
-|--------|------------------------|-----------------------------------------------|
-| GET    | `/health`              | Health check                                  |
-| POST   | `/extract`             | Upload a PDF file, get JSON back              |
-| POST   | `/extract/file`        | Pass a local file path, get JSON back         |
-| POST   | `/generate-report`     | Upload a PDF, get a professional PDF report   |
-| POST   | `/generate-report/file`| Pass a local file path, get a PDF report back |
-| GET    | `/docs`                | Interactive Swagger UI                        |
+| Method | Endpoint               | Description                                 |
+|--------|------------------------|---------------------------------------------|
+| GET    | `/health`              | Health check                                |
+| POST   | `/extract`             | Upload a PDF file → get JSON back           |
+| POST   | `/extract/file`        | Pass a local file path → get JSON back      |
+| POST   | `/generate-report`     | Upload a PDF → get a professional PDF report|
+| POST   | `/generate-report/file`| Pass a local file path → get a PDF report   |
+| GET    | `/docs`                | Interactive Swagger UI                      |
 
 ### Example: Extract data as JSON
 

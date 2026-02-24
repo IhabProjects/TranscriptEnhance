@@ -54,7 +54,7 @@ export function HeroSection() {
 
           {/* Trust Signal */}
           <p className="mt-8 text-sm text-muted-foreground">
-            ✓ Secure processing • ✓ Data deleted after 24h • ✓ 150 MAD only
+            ✓ Free & open source • ✓ Instant download • ✓ No data stored
           </p>
         </div>
       </div>

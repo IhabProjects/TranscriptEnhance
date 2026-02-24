@@ -1,7 +1,7 @@
 "use client";
 
 import { Card } from "@/components/ui/card";
-import { Upload, CreditCard, Mail } from "lucide-react";
+import { Upload, Sparkles, Download } from "lucide-react";
 
 const steps = [
   {
@@ -12,15 +12,15 @@ const steps = [
   },
   {
     number: "02",
-    icon: CreditCard,
-    title: "Upload Payment Screenshot",
-    description: "Pay 150 MAD via bank transfer or CCP, then upload your payment screenshot.",
+    icon: Sparkles,
+    title: "Instant Processing",
+    description: "Our engine parses your transcript, calculates GPAs, and generates charts automatically.",
   },
   {
     number: "03",
-    icon: Mail,
-    title: "Receive Report",
-    description: "Get your professional PDF report via email within 24 hours with all analytics.",
+    icon: Download,
+    title: "Download Report",
+    description: "Get your professional PDF report instantly with GPA trends, analytics, and insights.",
   },
 ];
 

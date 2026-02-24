@@ -5,8 +5,8 @@ A modern landing page for TranscriptEnhance - transforming AUI university transc
 ## Features
 
 - Modern, professional design with responsive layouts
-- Drag-and-drop file uploads for transcripts and payment screenshots
-- Real-time form validation
+- Drag-and-drop transcript upload with instant processing
+- Download PDF report or raw JSON data
 - API integration with FastAPI backend
 - Custom logo and branding
 - TypeScript for type safety
@@ -56,7 +56,7 @@ components/
 ├── comparison-section.tsx  # Before/after showcase
 ├── how-it-works.tsx    # 3-step process explanation
 ├── pricing-section.tsx # Pricing details and benefits
-├── upload-section.tsx  # File upload form
+├── upload-section.tsx  # Transcript upload & download
 ├── footer.tsx          # Footer with links
 └── logo-icon.tsx       # Custom SVG logo
 
@@ -72,7 +72,6 @@ The frontend connects to these backend endpoints:
 
 - `POST /extract` - Extract transcript data as JSON
 - `POST /generate-report` - Generate PDF report
-- `POST /submit-order` - Submit complete order with payment
 - `GET /health` - Health check
 
 See `lib/api.ts` for implementation details.
@@ -99,10 +98,6 @@ Edit theme colors in `app/globals.css`:
 ### Logo
 
 Update the custom SVG logo in `components/logo-icon.tsx`.
-
-### Payment Details
-
-Update bank/CCP details in `components/upload-section.tsx` line 158.
 
 ## Deployment
 

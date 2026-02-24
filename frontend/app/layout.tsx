@@ -8,8 +8,7 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: 'TranscriptEnhance - Transform Your AUI Transcript in 30 Seconds',
-  description: 'Turn your plain AUI transcript into a beautiful PDF report with GPA trends, grade analytics, and insights. Professional formatting for job applications. 150 MAD only.',
-  generator: 'v0.app',
+  description: 'Turn your plain AUI transcript into a beautiful PDF report with GPA trends, grade analytics, and insights. Free and open source.',
   icons: {
     icon: [
       {

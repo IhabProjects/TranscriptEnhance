@@ -34,6 +34,4 @@ export interface TranscriptData {
 
 export interface UploadFormData {
   transcript: File | null;
-  paymentScreenshot: File | null;
-  email: string;
 }

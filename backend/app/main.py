@@ -11,12 +11,11 @@ Endpoints:
 
 import logging
 import os
-import uuid
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, UploadFile, HTTPException, Query
+from fastapi import FastAPI, File, UploadFile, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import Response
 
 from app.models import TranscriptData
 from app.parser import parse_transcript, parse_transcript_bytes
@@ -212,73 +211,6 @@ async def generate_report_from_path(
         raise HTTPException(status_code=422, detail=f"Failed to parse PDF: {exc}")
     except Exception as exc:
         logger.exception("Unexpected error during report generation")
-        raise HTTPException(status_code=500, detail=f"Internal error: {exc}")
-
-
-# ---------------------------------------------------------------------------
-# Order submission endpoint (used by the frontend upload form)
-# ---------------------------------------------------------------------------
-
-@app.post("/submit-order")
-async def submit_order(
-    transcript: UploadFile = File(...),
-    payment_screenshot: UploadFile = File(...),
-    email: str = Form(...),
-):
-    """Accept a transcript + payment screenshot + email from the frontend.
-
-    Generates the report immediately and returns it as a downloadable PDF.
-    In production you'd verify payment and queue email delivery; for now
-    we generate on the spot so the user gets instant feedback.
-    """
-    if not transcript.filename or not transcript.filename.lower().endswith(".pdf"):
-        raise HTTPException(status_code=400, detail="Transcript must be a PDF file.")
-
-    if not email or "@" not in email:
-        raise HTTPException(status_code=400, detail="A valid email is required.")
-
-    try:
-        pdf_contents = await transcript.read()
-        if len(pdf_contents) == 0:
-            raise HTTPException(status_code=400, detail="Transcript file is empty.")
-
-        # Read the payment screenshot (we log it but don't process it yet)
-        payment_data = await payment_screenshot.read()
-        logger.info(
-            "Order received: email=%s, transcript=%s (%d bytes), payment=%s (%d bytes)",
-            email,
-            transcript.filename,
-            len(pdf_contents),
-            payment_screenshot.filename,
-            len(payment_data),
-        )
-
-        # Parse transcript and generate report
-        data = parse_transcript_bytes(pdf_contents)
-        pdf_bytes = generate_report(data)
-
-        order_id = uuid.uuid4().hex[:12]
-        student_id = data.student_info.student_id or "unknown"
-        filename = f"transcript_report_{student_id}.pdf"
-
-        logger.info("Order %s fulfilled for %s", order_id, email)
-
-        return Response(
-            content=pdf_bytes,
-            media_type="application/pdf",
-            headers={
-                "Content-Disposition": f'attachment; filename="{filename}"',
-                "X-Order-Id": order_id,
-            },
-        )
-
-    except ValueError as exc:
-        logger.error("Parse error in order: %s", exc)
-        raise HTTPException(status_code=422, detail=f"Failed to parse transcript: {exc}")
-    except HTTPException:
-        raise
-    except Exception as exc:
-        logger.exception("Unexpected error during order processing")
         raise HTTPException(status_code=500, detail=f"Internal error: {exc}")
 
 

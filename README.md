@@ -55,7 +55,7 @@ Upload an AUI transcript PDF and get back:
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/TranscriptEnhance.git
+git clone https://github.com/IhabProjects/TranscriptEnhance.git
 cd TranscriptEnhance
 ```
 
@@ -105,7 +105,6 @@ Frontend → `http://localhost:3000`
 | `POST` | `/extract/file` | Local file path → JSON |
 | `POST` | `/generate-report` | Upload PDF → get professional PDF report |
 | `POST` | `/generate-report/file` | Local file path → PDF report |
-| `POST` | `/submit-order` | Upload PDF + payment screenshot + email → PDF report |
 | `GET` | `/docs` | Interactive Swagger UI |
 
 ### Examples

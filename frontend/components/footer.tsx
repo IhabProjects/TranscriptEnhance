@@ -12,10 +12,10 @@ export function Footer() {
               TranscriptEnhance
             </h3>
             <p className="mb-4 max-w-md text-pretty text-sm text-muted-foreground">
-              Transform your AUI transcript into a professional PDF report with charts, analytics, and insights. Made by students, for students.
+              Transform your AUI transcript into a professional PDF report with charts, analytics, and insights. Free and open source.
             </p>
             <p className="text-sm font-medium text-foreground">
-              Built with ❤️ for AUI students
+              Built with care for AUI students
             </p>
           </div>
 
@@ -70,7 +70,7 @@ export function Footer() {
             © {new Date().getFullYear()} TranscriptEnhance. All rights reserved.
           </p>
           <p className="mt-2 text-xs">
-            ✓ Secure Processing • ✓ Data Deleted After 24h • ✓ Student-Made
+            ✓ Free & Open Source • ✓ No Data Stored • ✓ Student-Made
           </p>
         </div>
       </div>

@@ -55,29 +55,6 @@ export async function generateReport(file: File): Promise<Blob> {
 }
 
 /**
- * Submit a full order with transcript + payment screenshot + email.
- * Returns the generated PDF as a Blob.
- */
-export async function submitOrder(
-  transcript: File,
-  paymentScreenshot: File,
-  email: string
-): Promise<Blob> {
-  const formData = new FormData();
-  formData.append('transcript', transcript);
-  formData.append('payment_screenshot', paymentScreenshot);
-  formData.append('email', email);
-
-  const response = await fetch(`${API_BASE_URL}/submit-order`, {
-    method: 'POST',
-    body: formData,
-  });
-
-  if (!response.ok) await handleErrorResponse(response, 'Failed to submit order');
-  return response.blob();
-}
-
-/**
  * Health check.
  */
 export async function checkHealth(): Promise<{ status: string }> {
